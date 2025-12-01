@@ -1,0 +1,131 @@
+frontend/
+│
+├── welcome.html
+├── auth.html
+├── signup.html
+├── login.html
+├── dashboard.html
+├── reminders.html
+├── emergency.html
+├── profile.html
+├── chatbot.html
+│
+└── assets/
+    ├── css/
+    │   ├── welcome.css
+    │   ├── auth.css
+    │   ├── signup.css
+    │   ├── login.css
+    │   ├── dashboard.css
+    │   ├── reminders.css
+    │   ├── emergency.css
+    │   ├── profile.css
+    │   └── chatbot.css
+    │
+    └── js/
+        ├── welcome.js
+        ├── auth.js
+        ├── signup.js
+        ├── login.js
+        ├── dashboard.js
+        ├── reminders.js
+        ├── emergency.js
+        ├── profile.js
+        └── chatbot.js
+
+
+
+backend/
+│
+├── config/
+│   ├── database.js
+│   └── cloudinary.js
+│
+├── controllers/
+│   ├── authController.js
+│   ├── userController.js
+│   ├── chatController.js
+│   ├── reminderController.js
+│   └── emergencyController.js
+│
+├── middleware/
+│   ├── auth.js
+│   ├── validation.js
+│   └── errorHandler.js
+│
+├── models/
+│   ├── User.js
+│   ├── Chat.js
+│   ├── Reminder.js
+│   └── EmergencyContact.js
+│
+├── routes/
+│   ├── auth.js
+│   ├── users.js
+│   ├── chat.js
+│   ├── reminders.js
+│   └── emergency.js
+│
+├── utils/
+│   ├── aiResponse.js
+│   ├── emailService.js
+│   ├── helpers.js
+│   └── constants.js
+│
+├── .env
+├── package.json
+├── server.js
+└── vercel.json
+
+
+backend run ----
+1. Install dependencies:
+   npm install
+2. Start the server:
+   npm start        
+3. Server will run on http://localhost:3000  or 5000
+
+
+cd backend
+npm run dev
+4. API Endpoints:
+   - Auth: /api/auth
+   - Users: /api/users
+   - Chat: /api/chat
+   - Reminders: /api/reminders
+   - Emergency: /api/emergency
+5. Environment Variables:
+   - PORT = 3000
+   - MONGODB_URI = your_mongodb_connection_string       
+    - JWT_SECRET = your_jwt_secret_key
+    - CLOUDINARY_CLOUD_NAME = your_cloudinary_cloud_name
+    - CLOUDINARY_API_KEY = your_cloudinary_api_key
+    - CLOUDINARY_API_SECRET = your_cloudinary_api_secret
+6. Database:
+   - MongoDB is used as the database to store user data, reminders, and emergency contacts
+7. Cloudinary:
+   - Cloudinary is used for storing and managing user profile images
+
+frontend run ----
+1. Open the frontend folder in your code editor.
+2. Open the HTML files directly in your web browser.
+3. Ensure the backend server is running to enable API interactions.
+4. Frontend Pages:
+   - Welcome Page: welcome.html
+   - Authentication Page: auth.html
+   - Signup Page: signup.html
+   - Login Page: login.html
+   - Dashboard Page: dashboard.html
+   - Reminders Page: reminders.html
+   - Emergency Contacts Page: emergency.html
+   - Profile Page: profile.html
+   - Chatbot Page: chatbot.html
+5. Assets:
+   - CSS files are located in the assets/css/ directory.
+    - JavaScript files are located in the assets/js/ directory.
+6. API Integration:
+   - Ensure the frontend JavaScript files make API calls to the correct backend endpoints.
+7. Environment:
+   - Update any necessary configuration in the JavaScript files to point to the backend server URL if
+        it's different from the default localhost setup.
+

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitram - My Profile</title>
+    <link rel="stylesheet" href="assets/css/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="app-logo" onclick="navigateToDashboard()">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <div class="user-welcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Welcome!</span>
+                </div>
+                <button class="nav-item secondary" onclick="navigateToEmergency()">
+                    <i class="fas fa-first-aid"></i>
+                    <span>Emergency</span>
+                </button>
+                <button class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileNav()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="profile-main">
+        <div class="profile-container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div class="header-content">
+                    <h1 class="page-title">
+                        <i class="fas fa-user-circle"></i>
+                        My Profile
+                    </h1>
+                    <p class="page-subtitle">Manage your personal information and preferences</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="exportData()">
+                        <i class="fas fa-download"></i>
+                        <span>Export Data</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="openEditProfileModal()">
+                        <i class="fas fa-edit"></i>
+                        <span>Edit Profile</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Profile Overview -->
+            <section class="profile-overview">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <div class="avatar-circle" id="profileAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="avatar-actions">
+                                <button class="avatar-edit" <input type="file" accept="image/*" onchange="changeAvatar(event)">>
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="profile-info">
+                            <h2 class="profile-name" id="profileName">User Name</h2>
+                            <p class="profile-email" id="profileEmail">user@example.com</p>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="remindersCount">0</span>
+                                    <span class="stat-label">Reminders</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="emergencyContactsCount">0</span>
+                                    <span class="stat-label">Emergency Contacts</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="memberSince">0</span>
+                                    <span class="stat-label">Days with Mitram</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal Information -->
+            <section class="info-section">
+                <h2 class="section-title">Personal Information</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-header">
+                            <i class="fas fa-user"></i>
+                            <h3>Basic Information</h3>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <span class="info-label">Full Name</span>
+                                <span class="info-value" id="infoFullName">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email</span>
+                                <span class="info-value" id="infoEmail">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Phone</span>
+                                <span class="info-value" id="infoPhone">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Date of Birth</span>
+                                <span class="info-value" id="infoDob">Not set</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-header">
+                            <i class="fas fa-home"></i>
+                            <h3>Address</h3>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <span class="info-label">Street</span>
+                                <span class="info-value" id="infoStreet">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">City</span>
+                                <span class="info-value" id="infoCity">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">State</span>
+                                <span class="info-value" id="infoState">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">ZIP Code</span>
+                                <span class="info-value" id="infoZip">Not set</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-header">
+                            <i class="fas fa-heartbeat"></i>
+                            <h3>Health Information</h3>
+                        </div>
+                        <div class="info-content">
+                            <div class="info-item">
+                                <span class="info-label">Blood Type</span>
+                                <span class="info-value" id="infoBloodType">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Allergies</span>
+                                <span class="info-value" id="infoAllergies">None</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Primary Doctor</span>
+                                <span class="info-value" id="infoDoctor">Not set</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Insurance</span>
+                                <span class="info-value" id="infoInsurance">Not set</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Contacts -->
+            <section class="contacts-section">
+                <div class="section-header">
+                    <h2 class="section-title">Emergency Contacts</h2>
+                    <button class="btn btn-primary" onclick="navigateToEmergency()">
+                        <i class="fas fa-users"></i>
+                        <span>Manage Contacts</span>
+                    </button>
+                </div>
+                <div class="contacts-preview" id="contactsPreview">
+                    <!-- Contacts will be populated by JavaScript -->
+                    <div class="empty-state">
+                        <i class="fas fa-users-slash"></i>
+                        <h3>No Emergency Contacts</h3>
+                        <p>Add emergency contacts for quick access during emergencies</p>
+                        <button class="btn btn-primary" onclick="navigateToEmergency()">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Contacts</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- App Settings -->
+            <section class="settings-section">
+                <h2 class="section-title">App Settings</h2>
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <div class="setting-header">
+                            <i class="fas fa-bell"></i>
+                            <h3>Notifications</h3>
+                        </div>
+                        <div class="setting-content">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Reminder Notifications</span>
+                                    <span class="setting-description">Get alerts for your reminders</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="reminderNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Emergency Alerts</span>
+                                    <span class="setting-description">Critical emergency notifications</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="emergencyAlerts" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Daily Check-ins</span>
+                                    <span class="setting-description">Regular wellness check reminders</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="dailyCheckins" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <div class="setting-header">
+                            <i class="fas fa-eye"></i>
+                            <h3>Accessibility</h3>
+                        </div>
+                        <div class="setting-content">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Large Text</span>
+                                    <span class="setting-description">Increase text size for better readability</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="largeText">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">High Contrast</span>
+                                    <span class="setting-description">Enhanced color contrast</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="highContrast">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Voice Assistance</span>
+                                    <span class="setting-description">Audio guidance and reading</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="voiceAssistance">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <div class="setting-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Privacy & Security</h3>
+                        </div>
+                        <div class="setting-content">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Biometric Login</span>
+                                    <span class="setting-description">Use fingerprint or face ID</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="biometricLogin">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Auto-Lock</span>
+                                    <span class="setting-description">Automatic app locking</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="autoLock" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label">Data Backup</span>
+                                    <span class="setting-description">Automatic cloud backup</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="dataBackup" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Account Actions -->
+            <section class="actions-section">
+                <h2 class="section-title">Account Actions</h2>
+                <div class="actions-grid">
+                    <button class="action-card" onclick="changePassword()">
+                        <div class="action-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Change Password</h3>
+                            <p>Update your account password</p>
+                        </div>
+                    </button>
+
+                    <button class="action-card" onclick="exportData()">
+                        <div class="action-icon">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Export Data</h3>
+                            <p>Download your personal data</p>
+                        </div>
+                    </button>
+
+                    <button class="action-card" onclick="clearData()">
+                        <div class="action-icon">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Clear Data</h3>
+                            <p>Remove all your information</p>
+                        </div>
+                    </button>
+
+                    <button class="action-card danger" onclick="deleteAccount()">
+                        <div class="action-icon">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Delete Account</h3>
+                            <p>Permanently remove your account</p>
+                        </div>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="modal-close" onclick="closeEditProfileModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="profile-form" id="profileForm">
+                <div class="form-section">
+                    <h3 class="section-title">Basic Information</h3>
+                    <div class="form-group">
+                        <label for="editFullName" class="form-label">
+                            <i class="fas fa-user"></i>
+                            Full Name
+                        </label>
+                        <input type="text" id="editFullName" name="fullName" class="form-input" 
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editEmail" class="form-label">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="editEmail" name="email" class="form-input" 
+                               placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editPhone" class="form-label">
+                            <i class="fas fa-phone"></i>
+                            Phone Number
+                        </label>
+                        <input type="tel" id="editPhone" name="phone" class="form-input" 
+                               placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDob" class="form-label">
+                            <i class="fas fa-calendar"></i>
+                            Date of Birth
+                        </label>
+                        <input type="date" id="editDob" name="dob" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Address Information</h3>
+                    <div class="form-group">
+                        <label for="editStreet" class="form-label">
+                            <i class="fas fa-home"></i>
+                            Street Address
+                        </label>
+                        <input type="text" id="editStreet" name="street" class="form-input" 
+                               placeholder="Enter your street address">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editCity" class="form-label">City</label>
+                            <input type="text" id="editCity" name="city" class="form-input" 
+                                   placeholder="City">
+                        </div>
+                        <div class="form-group">
+                            <label for="editState" class="form-label">State</label>
+                            <input type="text" id="editState" name="state" class="form-input" 
+                                   placeholder="State">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editZip" class="form-label">ZIP Code</label>
+                        <input type="text" id="editZip" name="zip" class="form-input" 
+                               placeholder="ZIP code">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">Health Information</h3>
+                    <div class="form-group">
+                        <label for="editBloodType" class="form-label">Blood Type</label>
+                        <select id="editBloodType" name="bloodType" class="form-input">
+                            <option value="">Select blood type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editAllergies" class="form-label">Allergies</label>
+                        <textarea id="editAllergies" name="allergies" class="form-input" 
+                                  placeholder="List any allergies (separate with commas)" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDoctor" class="form-label">Primary Doctor</label>
+                        <input type="text" id="editDoctor" name="doctor" class="form-input" 
+                               placeholder="Doctor's name and contact">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editInsurance" class="form-label">Insurance Information</label>
+                        <input type="text" id="editInsurance" name="insurance" class="form-input" 
+                               placeholder="Insurance provider and number">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditProfileModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Password</h2>
+                <button class="modal-close" onclick="closeChangePasswordModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="password-form" id="passwordForm">
+                <div class="form-group">
+                    <label for="currentPassword" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Current Password
+                    </label>
+                    <input type="password" id="currentPassword" name="currentPassword" class="form-input" 
+                           placeholder="Enter current password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword" class="form-label">
+                        <i class="fas fa-key"></i>
+                        New Password
+                    </label>
+                    <input type="password" id="newPassword" name="newPassword" class="form-input" 
+                           placeholder="Enter new password" required>
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">
+                        <i class="fas fa-check-circle"></i>
+                        Confirm New Password
+                    </label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" 
+                           placeholder="Confirm new password" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeChangePasswordModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Update Password
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateToDashboard()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateToReminders()">
+            <i class="fas fa-bell"></i>
+            <span>Reminders</span>
+        </button>
+        <button class="nav-item" onclick="navigateToEmergency()">
+            <i class="fas fa-first-aid"></i>
+            <span>Emergency</span>
+        </button>
+        <button class="nav-item active" onclick="navigateToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="app-logo" onclick="navigateToDashboard()">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+                <button class="mobile-close-btn" onclick="toggleMobileNav()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile-user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="mobileUserName">User</span>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="dashboard.html" class="mobile-nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="reminders.html" class="mobile-nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                </a>
+                <a href="emergency.html" class="mobile-nav-item">
+                    <i class="fas fa-first-aid"></i>
+                    <span>Emergency</span>
+                </a>
+                <a href="chatbot.html" class="mobile-nav-item">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Companion</span>
+                </a>
+                <a href="profile.html" class="mobile-nav-item active">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Profile</span>
+                </a>
+                <button class="mobile-nav-item logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script src="assets/js/profile.js"></script>
+</body>
+</html>

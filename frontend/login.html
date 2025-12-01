@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitram - Login</title>
+    <link rel="stylesheet" href="assets/css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="background-pattern"></div>
+    
+    <!-- Main Container -->
+    <div class="login-container">
+        <!-- Left Side - Branding -->
+        <div class="login-branding">
+            <div class="brand-content">
+                <div class="app-logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+                <h1 class="brand-title">Welcome Back</h1>
+                <p class="brand-subtitle">Your trusted companion for safety and peace of mind</p>
+                
+                <!-- Features List -->
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Emergency Alerts</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bell"></i>
+                        <span>Smart Reminders</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>Health Monitoring</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <span>Family Connection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-form-section">
+            <div class="form-container">
+                <!-- Back to Welcome -->
+                <button class="back-button" onclick="goToWelcome()">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Welcome
+                </button>
+
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h2>Sign In to Your Account</h2>
+                    <p>Enter your credentials to access your safety dashboard</p>
+                </div>
+
+                <!-- Login Form -->
+                <form class="login-form" id="loginForm">
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input type="email" id="email" name="email" class="form-input" 
+                               placeholder="Enter your email address" required>
+                        <div class="input-feedback" id="emailFeedback"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <div class="password-header">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <button type="button" class="forgot-password" onclick="showForgotPassword()">
+                                Forgot Password?
+                            </button>
+                        </div>
+                        <div class="password-input-container">
+                            <input type="password" id="password" name="password" class="form-input" 
+                                   placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="passwordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="input-feedback" id="passwordFeedback"></div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span class="checkmark"></span>
+                            <span>Remember me for 30 days</span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-login" id="loginButton">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Sign In</span>
+                        <div class="loading-spinner" id="loginSpinner"></div>
+                    </button>
+
+                    <!-- Demo Login Options -->
+                    <div class="demo-section">
+                        <div class="demo-divider">
+                            <span>Quick Demo Access</span>
+                        </div>
+                        <div class="demo-buttons">
+                            <button type="button" class="btn btn-demo senior" onclick="fillDemoCredentials('senior')">
+                                <i class="fas fa-user"></i>
+                                Senior Demo
+                            </button>
+                            <button type="button" class="btn btn-demo caregiver" onclick="fillDemoCredentials('caregiver')">
+                                <i class="fas fa-user-nurse"></i>
+                                Caregiver Demo
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Sign Up Link -->
+                <div class="signup-link">
+                    <p>Don't have an account? <a href="signup.html" class="link">Create one now</a></p>
+                </div>
+
+                <!-- Emergency Access -->
+                <div class="emergency-access">
+                    <button class="emergency-btn" onclick="showEmergencyAccess()">
+                        <i class="fas fa-first-aid"></i>
+                        Emergency Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reset Your Password</h2>
+                <button class="modal-close" onclick="closeForgotPassword()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="forgot-password-form" id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="resetEmail" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email Address
+                    </label>
+                    <input type="email" id="resetEmail" name="email" class="form-input" 
+                           placeholder="Enter your email address" required>
+                    <div class="input-feedback" id="resetEmailFeedback"></div>
+                </div>
+                <p class="modal-description">
+                    We'll send you a link to reset your password. Check your email inbox.
+                </p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeForgotPassword()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Reset Link
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Emergency Access Modal -->
+    <div class="modal" id="emergencyAccessModal">
+        <div class="modal-content emergency-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-first-aid"></i> Emergency Access</h2>
+                <button class="modal-close" onclick="closeEmergencyAccess()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="emergency-content">
+                <div class="emergency-info">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <h3>Immediate Assistance</h3>
+                    <p>If you need immediate help, use one of these emergency options:</p>
+                </div>
+                
+                <div class="emergency-options">
+                    <button class="emergency-option primary" onclick="callEmergencyServices()">
+                        <i class="fas fa-phone"></i>
+                        <div class="option-content">
+                            <strong>Call Emergency Services</strong>
+                            <span>Direct connection to 911</span>
+                        </div>
+                    </button>
+                    
+                    <button class="emergency-option secondary" onclick="contactFamilyMember()">
+                        <i class="fas fa-users"></i>
+                        <div class="option-content">
+                            <strong>Contact Family Member</strong>
+                            <span>Call your emergency contact</span>
+                        </div>
+                    </button>
+                    
+                    <button class="emergency-option accent" onclick="showMedicalInfo()">
+                        <i class="fas fa-file-medical"></i>
+                        <div class="option-content">
+                            <strong>Show Medical Information</strong>
+                            <span>Display critical health details</span>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="emergency-footer">
+                    <p>For non-emergency login help, please contact support: <strong>1-800-MITRAM</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div class="notification" id="successNotification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage"></span>
+    </div>
+
+    <!-- Error Notification -->
+    <div class="notification error" id="errorNotification">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage"></span>
+    </div>
+
+    <script src="assets/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitram - Dashboard</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="app-logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <div class="user-welcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Welcome!</span>
+                </div>
+                <button class="nav-item secondary" onclick="navigateToEmergency()">
+                    <i class="fas fa-first-aid"></i>
+                    <span>Emergency</span>
+                </button>
+                <button class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-main">
+        <div class="dashboard-container">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <h1 class="welcome-title">
+                        Good <span id="timeGreeting">Morning</span>, 
+                        <span id="userDisplayName" class="text-gradient">User</span>!
+                    </h1>
+                    <p class="welcome-subtitle">
+                        Here's your daily overview and important reminders
+                    </p>
+                </div>
+                <div class="date-display">
+                    <div class="current-date" id="currentDate"></div>
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+                <h2 class="section-title">Quick Actions</h2>
+                <div class="actions-grid">
+                    <div class="action-card" onclick="navigateToReminders()">
+                        <div class="action-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Reminders</h3>
+                            <p>Manage your medications & appointments</p>
+                        </div>
+                        <div class="action-badge" id="remindersCount">3</div>
+                    </div>
+
+                    <div class="action-card" onclick="navigateToEmergency()">
+                        <div class="action-icon emergency">
+                            <i class="fas fa-first-aid"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Emergency</h3>
+                            <p>Quick access to emergency contacts</p>
+                        </div>
+                    </div>
+
+                    <div class="action-card" onclick="navigateToChatbot()">
+                        <div class="action-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>AI Companion</h3>
+                            <p>Chat with your digital friend</p>
+                        </div>
+                    </div>
+
+                    <div class="action-card" onclick="navigateToProfile()">
+                        <div class="action-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <div class="action-content">
+                            <h3>Profile</h3>
+                            <p>Update your information</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Reminders -->
+            <section class="reminders-section">
+                <div class="section-header">
+                    <h2 class="section-title">Today's Reminders</h2>
+                    <button class="btn btn-secondary" onclick="navigateToReminders()">
+                        <i class="fas fa-plus"></i>
+                        <span>Add New</span>
+                    </button>
+                </div>
+                
+                <div class="reminders-list" id="remindersList">
+                    <!-- Reminders will be populated by JavaScript -->
+                    <div class="empty-state">
+                        <i class="fas fa-bell-slash"></i>
+                        <h3>No reminders for today</h3>
+                        <p>Add some reminders to get started</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Overview -->
+            <section class="health-section">
+                <h2 class="section-title">Health Overview</h2>
+                <div class="health-grid">
+                    <div class="health-card">
+                        <div class="health-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="health-content">
+                            <h3>Medication Adherence</h3>
+                            <div class="health-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <span class="progress-text">85%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="health-icon">
+                            <i class="fas fa-walking"></i>
+                        </div>
+                        <div class="health-content">
+                            <h3>Daily Activity</h3>
+                            <div class="health-stats">
+                                <div class="stat">
+                                    <span class="stat-value">2,847</span>
+                                    <span class="stat-label">Steps</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value">85%</span>
+                                    <span class="stat-label">Goal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="health-card">
+                        <div class="health-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div class="health-content">
+                            <h3>Sleep Quality</h3>
+                            <div class="health-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="rating-text">Good</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Quick Access -->
+            <section class="emergency-section">
+                <div class="emergency-card">
+                    <div class="emergency-content">
+                        <h2>Emergency Assistance</h2>
+                        <p>If you need immediate help, press the emergency button</p>
+                        <button class="btn btn-emergency" onclick="triggerEmergency()">
+                            <i class="fas fa-first-aid"></i>
+                            <span>Emergency Help</span>
+                        </button>
+                    </div>
+                    <div class="emergency-visual">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="navigateToDashboard()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateToReminders()">
+            <i class="fas fa-bell"></i>
+            <span>Reminders</span>
+        </button>
+        <button class="nav-item" onclick="navigateToChatbot()">
+            <i class="fas fa-robot"></i>
+            <span>Companion</span>
+        </button>
+        <button class="nav-item" onclick="navigateToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="app-logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+                <button class="mobile-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile-user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="mobileUserName">User</span>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="dashboard.html" class="mobile-nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="reminders.html" class="mobile-nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                </a>
+                <a href="emergency.html" class="mobile-nav-item">
+                    <i class="fas fa-first-aid"></i>
+                    <span>Emergency</span>
+                </a>
+                <a href="chatbot.html" class="mobile-nav-item">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Companion</span>
+                </a>
+                <a href="profile.html" class="mobile-nav-item">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Profile</span>
+                </a>
+                <button class="mobile-nav-item logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

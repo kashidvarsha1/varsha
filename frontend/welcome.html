@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitram - Your Digital Companion</title>
+    <link rel="stylesheet" href="assets/css/welcome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="app-logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a href="#features" class="nav-item">Features</a>
+                <a href="#about" class="nav-item">About</a>
+                <a href="auth.html" class="nav-item primary">Get Started</a>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main App Content -->
+    <main class="app-main">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="content-wrapper">
+                        <h1 class="hero-title">
+                            Your Caring <span class="text-gradient">Digital Companion</span>
+                        </h1>
+                        <p class="hero-description">
+                            Mitram provides compassionate support, reminders, and emergency assistance for seniors, making daily life simpler and safer.
+                        </p>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-large" onclick="navigateToAuth()">
+                                <span>Get Started</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="btn btn-secondary" onclick="scrollToFeatures()">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Learn More</span>
+                            </button>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-value">1000+</div>
+                                <div class="stat-label">Happy Seniors</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">50K+</div>
+                                <div class="stat-label">Reminders Sent</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">500+</div>
+                                <div class="stat-label">Emergencies Handled</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-container">
+                        <!-- Floating Cards -->
+                        <div class="floating-card card-medicine">
+                            <div class="card-icon">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-title">Medicine Reminder</div>
+                                <div class="card-subtitle">2:00 PM - Blood Pressure</div>
+                            </div>
+                        </div>
+
+                        <div class="floating-card card-emergency">
+                            <div class="card-icon">
+                                <i class="fas fa-first-aid"></i>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-title">Emergency Ready</div>
+                                <div class="card-subtitle">Help is one tap away</div>
+                            </div>
+                        </div>
+
+                        <!-- Senior Avatars -->
+                        <div class="avatars-container">
+                            <div class="avatar avatar-1">
+                                <div class="avatar-face">
+                                    <div class="eyes">
+                                        <div class="eye"></div>
+                                        <div class="eye"></div>
+                                    </div>
+                                    <div class="smile"></div>
+                                </div>
+                            </div>
+                            <div class="avatar avatar-2">
+                                <div class="avatar-face">
+                                    <div class="eyes">
+                                        <div class="eye"></div>
+                                        <div class="eye"></div>
+                                    </div>
+                                    <div class="smile"></div>
+                                </div>
+                            </div>
+                            <div class="avatar avatar-3">
+                                <div class="avatar-face">
+                                    <div class="eyes">
+                                        <div class="eye"></div>
+                                        <div class="eye"></div>
+                                    </div>
+                                    <div class="smile"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">How Mitram Cares for You</h2>
+                    <p class="section-subtitle">Comprehensive support designed specifically for seniors</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3 class="feature-title">Smart Reminders</h3>
+                        <p class="feature-description">Never miss medications, appointments, or important activities with our intelligent reminder system.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Emergency Support</h3>
+                        <p class="feature-description">Instant access to emergency contacts and quick assistance when you need it most.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="feature-title">AI Companion</h3>
+                        <p class="feature-description">Friendly chatbot always available for conversation, questions, and emotional support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="section-container">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to Experience Peace of Mind?</h2>
+                    <p class="cta-description">Join thousands of seniors who trust Mitram for their daily care and companionship.</p>
+                    <button class="btn btn-primary btn-large" onclick="navigateToAuth()">
+                        <i class="fas fa-heart"></i>
+                        <span>Start Your Journey</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="app-logo">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Mitram</span>
+                    </div>
+                    <p class="footer-tagline">Compassionate digital companionship for seniors</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#about">About</a>
+                        <a href="auth.html">Get Started</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Support</h4>
+                        <a href="#">Help Center</a>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Mitram. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="app-logo">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+                <button class="mobile-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="#features" class="mobile-nav-item">Features</a>
+                <a href="#about" class="mobile-nav-item">About</a>
+                <a href="auth.html" class="mobile-nav-item primary">Get Started</a>
+            </nav>
+        </div>
+    </div>
+
+    <script src="assets/js/welcome.js"></script>
+</body>
+</html>

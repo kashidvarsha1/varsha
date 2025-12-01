@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitram - Reminders</title>
+    <link rel="stylesheet" href="assets/css/remainders.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <div class="app-logo" onclick="navigateToDashboard()">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <div class="user-welcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Welcome!</span>
+                </div>
+                <button class="nav-item secondary" onclick="navigateToEmergency()">
+                    <i class="fas fa-first-aid"></i>
+                    <span>Emergency</span>
+                </button>
+                <button class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </nav>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Reminders Content -->
+    <main class="reminders-main">
+        <div class="reminders-container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <div class="header-content">
+                    <h1 class="page-title">
+                        <i class="fas fa-bell"></i>
+                        My Reminders
+                    </h1>
+                    <p class="page-subtitle">Manage your medications, appointments, and daily activities</p>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="openAddReminderModal()">
+                    <i class="fas fa-plus"></i>
+                    <span>Add New Reminder</span>
+                </button>
+            </section>
+
+            <!-- Reminder Filters -->
+            <section class="filters-section">
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">
+                        <i class="fas fa-list"></i>
+                        <span>All Reminders</span>
+                    </button>
+                    <button class="filter-tab" data-filter="today">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>Today</span>
+                    </button>
+                    <button class="filter-tab" data-filter="upcoming">
+                        <i class="fas fa-calendar-week"></i>
+                        <span>Upcoming</span>
+                    </button>
+                    <button class="filter-tab" data-filter="completed">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Completed</span>
+                    </button>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <button class="view-btn" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Reminders Content -->
+            <section class="reminders-content">
+                <div class="content-header">
+                    <h2 class="section-title" id="remindersTitle">All Reminders</h2>
+                    <div class="reminders-stats">
+                        <span class="stat" id="totalReminders">0 reminders</span>
+                        <span class="stat" id="completedReminders">0 completed</span>
+                    </div>
+                </div>
+
+                <!-- Reminders List View -->
+                <div class="reminders-view list-view active" id="listView">
+                    <div class="reminders-list" id="remindersList">
+                        <!-- Reminders will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Reminders Grid View -->
+                <div class="reminders-view grid-view" id="gridView">
+                    <div class="reminders-grid" id="remindersGrid">
+                        <!-- Reminders will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i class="fas fa-bell-slash"></i>
+                    </div>
+                    <h3>No reminders found</h3>
+                    <p>Add your first reminder to get started</p>
+                    <button class="btn btn-primary" onclick="openAddReminderModal()">
+                        <i class="fas fa-plus"></i>
+                        <span>Create Reminder</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateToDashboard()">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item active" onclick="navigateToReminders()">
+            <i class="fas fa-bell"></i>
+            <span>Reminders</span>
+        </button>
+        <button class="nav-item" onclick="navigateToChatbot()">
+            <i class="fas fa-robot"></i>
+            <span>Companion</span>
+        </button>
+        <button class="nav-item" onclick="navigateToProfile()">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Add Reminder Modal -->
+    <div class="modal" id="addReminderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Reminder</h2>
+                <button class="modal-close" onclick="closeAddReminderModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="reminder-form" id="reminderForm">
+                <div class="form-group">
+                    <label for="reminderTitle" class="form-label">
+                        <i class="fas fa-heading"></i>
+                        Reminder Title
+                    </label>
+                    <input type="text" id="reminderTitle" name="title" class="form-input" 
+                           placeholder="e.g., Take morning medication" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reminderType" class="form-label">
+                        <i class="fas fa-tag"></i>
+                        Reminder Type
+                    </label>
+                    <select id="reminderType" name="type" class="form-input" required>
+                        <option value="">Select type</option>
+                        <option value="medication">Medication</option>
+                        <option value="appointment">Appointment</option>
+                        <option value="activity">Activity</option>
+                        <option value="meal">Meal</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reminderDate" class="form-label">
+                            <i class="fas fa-calendar"></i>
+                            Date
+                        </label>
+                        <input type="date" id="reminderDate" name="date" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reminderTime" class="form-label">
+                            <i class="fas fa-clock"></i>
+                            Time
+                        </label>
+                        <input type="time" id="reminderTime" name="time" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reminderDescription" class="form-label">
+                        <i class="fas fa-file-alt"></i>
+                        Description (Optional)
+                    </label>
+                    <textarea id="reminderDescription" name="description" class="form-input" 
+                              placeholder="Add any additional details..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="reminderRecurring" name="recurring">
+                        <span class="checkmark"></span>
+                        Repeat this reminder daily
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddReminderModal()">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i>
+                        Save Reminder
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reminder Details Modal -->
+    <div class="modal" id="reminderDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailsTitle">Reminder Details</h2>
+                <button class="modal-close" onclick="closeReminderDetailsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="reminder-details" id="reminderDetails">
+                <!-- Details will be populated by JavaScript -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeReminderDetailsModal()">
+                    Close
+                </button>
+                <button class="btn btn-danger" id="deleteReminderBtn" onclick="deleteReminder()">
+                    <i class="fas fa-trash"></i>
+                    Delete
+                </button>
+                <button class="btn btn-primary" id="toggleCompleteBtn" onclick="toggleReminderComplete()">
+                    <i class="fas fa-check"></i>
+                    <span id="completeText">Mark Complete</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="app-logo" onclick="navigateToDashboard()">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>Mitram</span>
+                </div>
+                <button class="mobile-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mobile-user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="mobileUserName">User</span>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="dashboard.html" class="mobile-nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="reminders.html" class="mobile-nav-item active">
+                    <i class="fas fa-bell"></i>
+                    <span>Reminders</span>
+                </a>
+                <a href="emergency.html" class="mobile-nav-item">
+                    <i class="fas fa-first-aid"></i>
+                    <span>Emergency</span>
+                </a>
+                <a href="chatbot.html" class="mobile-nav-item">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Companion</span>
+                </a>
+                <a href="profile.html" class="mobile-nav-item">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Profile</span>
+                </a>
+                <button class="mobile-nav-item logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script src="assets/js/remainders.js"></script>
+</body>
+</html>
